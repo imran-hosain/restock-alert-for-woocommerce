@@ -19,10 +19,6 @@ class RAFW_Frontend {
 		add_action( 'wp_ajax_nopriv_rafw_subscribe', array( $this, 'handle_subscribe' ) );
 	}
 
-	/**
-	 * Loads the frontend CSS/JS, but only on single product pages —
-	 * no reason to load it sitewide.
-	 */
 	public function enqueue_assets() {
 		if ( ! is_product() ) {
 			return;
@@ -57,12 +53,6 @@ class RAFW_Frontend {
 		);
 	}
 
-	/**
-	 * Renders the "Notify me" form on out-of-stock product pages
-	 * only. Hooked at priority 31, right after WooCommerce's own
-	 * "out of stock" badge/availability text (priority 30), so the
-	 * form reads as a direct response to that message.
-	 */
 	public function maybe_render_form() {
 		global $product;
 
@@ -70,16 +60,10 @@ class RAFW_Frontend {
 			return;
 		}
 
-		// Only show for products that are actually out of stock
-		// right now. A backordered or in-stock product has no need
-		// for this form.
 		if ( $product->is_in_stock() ) {
 			return;
 		}
 
-		// Don't bother rendering anything for products that don't
-		// support a meaningful "back in stock" event, e.g. external
-		// or grouped products that don't track stock themselves.
 		if ( ! $product->managing_stock() && ! in_array( $product->get_type(), array( 'simple', 'variable' ), true ) ) {
 			return;
 		}
@@ -107,12 +91,42 @@ class RAFW_Frontend {
 		<?php
 	}
 
-	/**
-	 * Handles the AJAX form submission: validates the email,
-	 * stores the subscription. Full logic added on Day 3.
-	 */
 	public function handle_subscribe() {
-		// Logic implemented on Day 3.
-		wp_die();
+		check_ajax_referer( 'rafw_subscribe_nonce', 'nonce' );
+
+		$product_id = isset( $_POST['product_id'] ) ? absint( $_POST['product_id'] ) : 0;
+		$email      = isset( $_POST['email'] ) ? sanitize_email( wp_unslash( $_POST['email'] ) ) : '';
+
+		if ( ! $product_id || ! get_post( $product_id ) ) {
+			wp_send_json_error(
+				array( 'message' => __( 'Invalid product.', 'restock-alert-for-woocommerce' ) )
+			);
+		}
+
+		if ( ! is_email( $email ) ) {
+			wp_send_json_error(
+				array( 'message' => __( 'Please enter a valid email address.', 'restock-alert-for-woocommerce' ) )
+			);
+		}
+
+		$product = wc_get_product( $product_id );
+
+		if ( ! $product || $product->is_in_stock() ) {
+			wp_send_json_error(
+				array( 'message' => __( 'This product is already in stock.', 'restock-alert-for-woocommerce' ) )
+			);
+		}
+
+		$saved = RAFW_DB::add_subscriber( $product_id, $email );
+
+		if ( ! $saved ) {
+			wp_send_json_error(
+				array( 'message' => __( 'Something went wrong. Please try again.', 'restock-alert-for-woocommerce' ) )
+			);
+		}
+
+		wp_send_json_success(
+			array( 'message' => __( "You're on the list! We'll email you as soon as this is back in stock.", 'restock-alert-for-woocommerce' ) )
+		);
 	}
 }

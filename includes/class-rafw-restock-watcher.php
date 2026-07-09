@@ -53,23 +53,30 @@ class RAFW_Restock_Watcher {
 		$site_name    = get_bloginfo( 'name' );
 		$to           = $subscriber->email;
 
-		$subject = sprintf(
-			/* translators: %1$s: product name, %2$s: site name */
-			__( '%1$s is back in stock at %2$s', 'restock-alert-for-woocommerce' ),
-			$product_name,
-			$site_name
-		);
+		$custom_subject = RAFW_Admin::get_setting( 'email_subject' );
+		$custom_body    = RAFW_Admin::get_setting( 'email_body' );
 
-		$message = sprintf(
-			/* translators: %1$s: product name, %2$s: product URL, %3$s: site name */
-			__(
-				"Good news! %1\$s is back in stock.\n\nShop now: %2\$s\n\n-- %3\$s",
-				'restock-alert-for-woocommerce'
-			),
-			$product_name,
-			$product_url,
-			$site_name
-		);
+		$tags    = array( '{product}', '{site}', '{url}' );
+		$replace = array( $product_name, $site_name, $product_url );
+
+		$subject = $custom_subject
+			? str_replace( $tags, $replace, $custom_subject )
+			: sprintf(
+				/* translators: 1: product name, 2: site name */
+				__( '%1$s is back in stock at %2$s', 'restock-alert-for-woocommerce' ),
+				$product_name,
+				$site_name
+			);
+
+		$message = $custom_body
+			? str_replace( $tags, $replace, $custom_body )
+			: sprintf(
+				/* translators: 1: product name, 2: product URL, 3: site name */
+				__( "Good news! %1\$s is back in stock.\n\nShop now: %2\$s\n\n-- %3\$s", 'restock-alert-for-woocommerce' ),
+				$product_name,
+				$product_url,
+				$site_name
+			);
 
 		$headers = array(
 			'Content-Type: text/plain; charset=UTF-8',

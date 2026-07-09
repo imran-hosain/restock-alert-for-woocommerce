@@ -4,7 +4,7 @@
  * Plugin URI:        https://imranhosain.com/plugins/restock-alert-for-woocommerce
  * Description:       Lets customers subscribe to be notified by email when an out-of-stock product is back in stock. Captures demand that would otherwise be lost.
  * Version:           1.0.0
- * Requires at least: 6.0
+ * Requires at least: 6.2
  * Requires PHP:      7.4
  * Requires Plugins:  woocommerce
  * Author:            Imran Hosain

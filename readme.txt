@@ -1,7 +1,7 @@
 === Restock Alert for WooCommerce ===
 Contributors: coderimran
 Tags: woocommerce, back in stock, restock, stock alert, email notification
-Requires at least: 6.0
+Requires at least: 6.2
 Tested up to: 7.0
 Requires PHP: 7.4
 Stable tag: 1.0.0

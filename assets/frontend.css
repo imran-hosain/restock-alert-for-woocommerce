@@ -1,0 +1,87 @@
+.rafw-notify-form {
+    margin: 16px 0;
+    padding: 20px;
+    border: 1px solid #e0d4f7;
+    border-radius: 10px;
+    background: #faf7ff;
+    max-width: 480px;
+}
+
+.rafw-notify-intro {
+    margin: 0 0 14px;
+    font-size: 14px;
+    color: #3c2263;
+    font-weight: 500;
+}
+
+.rafw-notify-fields {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+}
+
+.rafw-notify-email {
+    flex: 1;
+    min-width: 180px;
+    padding: 10px 14px;
+    border: 1.5px solid #c4a8f0;
+    border-radius: 8px;
+    font-size: 14px;
+    color: #1d0e35;
+    background: #fff;
+    transition: border-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+.rafw-notify-email:focus {
+    border-color: #720eec;
+    outline: none;
+    box-shadow: 0 0 0 3px rgba(114, 14, 236, 0.12);
+}
+
+.rafw-notify-email::placeholder {
+    color: #a78bc4;
+}
+
+.rafw-notify-submit {
+    white-space: nowrap;
+    padding: 10px 20px !important;
+    background: #720eec !important;
+    color: #fff !important;
+    border: none !important;
+    border-radius: 8px !important;
+    font-size: 14px !important;
+    font-weight: 600 !important;
+    cursor: pointer;
+    transition: background 0.15s ease, box-shadow 0.15s ease !important;
+    box-shadow: 0 2px 6px rgba(114, 14, 236, 0.25) !important;
+}
+
+.rafw-notify-submit:hover:not(:disabled) {
+    background: #5c0bbf !important;
+    box-shadow: 0 3px 10px rgba(114, 14, 236, 0.35) !important;
+}
+
+.rafw-notify-submit:disabled {
+    opacity: 0.55;
+    cursor: not-allowed;
+}
+
+.rafw-notify-message {
+    margin: 10px 0 0;
+    font-size: 13px;
+    min-height: 1px;
+}
+
+.rafw-notify-message.is-success {
+    color: #166534;
+    background: #dcfce7;
+    padding: 8px 12px;
+    border-radius: 6px;
+}
+
+.rafw-notify-message.is-error {
+    color: #991b1b;
+    background: #fee2e2;
+    padding: 8px 12px;
+    border-radius: 6px;
+}

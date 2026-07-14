@@ -69,7 +69,47 @@ class RAFW_Frontend {
 		}
 
 		$product_id = $product->get_id();
+
+		/* Retrieve button style settings */
+		$btn_bg       = RAFW_Admin::get_setting( 'btn_bg_color', '#720eec' );
+		$btn_color    = RAFW_Admin::get_setting( 'btn_text_color', '#ffffff' );
+		$btn_hover_bg = RAFW_Admin::get_setting( 'btn_hover_bg', '#5c0bbf' );
+		$btn_hover_col= RAFW_Admin::get_setting( 'btn_text_hover', '#ffffff' );
+		$btn_border_w = RAFW_Admin::get_setting( 'btn_border_width', 0 );
+		$btn_border_c = RAFW_Admin::get_setting( 'btn_border_color', '#720eec' );
+		$btn_radius   = RAFW_Admin::get_setting( 'btn_radius', 8 );
+		$btn_fsize    = RAFW_Admin::get_setting( 'btn_font_size', 14 );
+		$btn_fweight  = RAFW_Admin::get_setting( 'btn_font_weight', '600' );
+		$btn_ffamily  = RAFW_Admin::get_setting( 'btn_font_family', 'inherit' );
+		$btn_ttrans   = RAFW_Admin::get_setting( 'btn_text_transform', 'none' );
+		$btn_boxshad  = RAFW_Admin::get_setting( 'btn_box_shadow', '0 2px 6px rgba(114, 14, 236, 0.25)' );
+		$btn_pad_v    = RAFW_Admin::get_setting( 'btn_padding_v', 10 );
+		$btn_pad_h    = RAFW_Admin::get_setting( 'btn_padding_h', 20 );
+		$btn_mar_v    = RAFW_Admin::get_setting( 'btn_margin_v', 0 );
+		$btn_mar_h    = RAFW_Admin::get_setting( 'btn_margin_h', 0 );
+		$btn_text     = RAFW_Admin::get_setting( 'button_text', __( 'Notify Me', 'restock-alert-for-woocommerce' ) );
+
+		$btn_style  = 'background:' . esc_attr( $btn_bg ) . ' !important;';
+		$btn_style .= 'color:' . esc_attr( $btn_color ) . ' !important;';
+		$btn_style .= 'border-radius:' . intval( $btn_radius ) . 'px !important;';
+		$btn_style .= 'font-size:' . intval( $btn_fsize ) . 'px !important;';
+		$btn_style .= 'font-weight:' . esc_attr( $btn_fweight ) . ' !important;';
+		if ( $btn_ffamily && $btn_ffamily !== 'inherit' ) {
+			$btn_style .= 'font-family:' . esc_attr( $btn_ffamily ) . ' !important;';
+		}
+		$btn_style .= 'text-transform:' . esc_attr( $btn_ttrans ) . ' !important;';
+		if ( $btn_boxshad ) {
+			$btn_style .= 'box-shadow:' . esc_attr( $btn_boxshad ) . ' !important;';
+		}
+		$btn_style .= 'padding:' . intval( $btn_pad_v ) . 'px ' . intval( $btn_pad_h ) . 'px !important;';
+		$btn_style .= 'margin:' . intval( $btn_mar_v ) . 'px ' . intval( $btn_mar_h ) . 'px !important;';
+		if ( $btn_border_w > 0 && $btn_border_c ) {
+			$btn_style .= 'border:' . intval( $btn_border_w ) . 'px solid ' . esc_attr( $btn_border_c ) . ' !important;';
+		} else {
+			$btn_style .= 'border:none !important;';
+		}
 		?>
+		<style>.rafw-notify-submit:hover:not(:disabled){background:<?php echo esc_attr( $btn_hover_bg ); ?> !important;color:<?php echo esc_attr( $btn_hover_col ); ?> !important;}</style>
 		<div class="rafw-notify-form" data-product-id="<?php echo esc_attr( $product_id ); ?>">
 			<p class="rafw-notify-intro">
 				<?php esc_html_e( 'This product is currently out of stock. Enter your email and we will let you know as soon as it is back.', 'restock-alert-for-woocommerce' ); ?>
@@ -81,8 +121,8 @@ class RAFW_Frontend {
 					class="rafw-notify-email"
 					placeholder="<?php esc_attr_e( 'Your email address', 'restock-alert-for-woocommerce' ); ?>"
 				/>
-				<button type="button" class="button rafw-notify-submit">
-					<?php esc_html_e( 'Notify Me', 'restock-alert-for-woocommerce' ); ?>
+				<button type="button" class="button rafw-notify-submit" style="<?php echo esc_attr( $btn_style ); ?>">
+					<?php echo esc_html( $btn_text ); ?>
 				</button>
 			</div>
 
